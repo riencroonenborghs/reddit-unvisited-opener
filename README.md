@@ -1,13 +1,13 @@
-# Reddit Unvisited Link Opener (www.reddit.com)
+# Old Reddit Unvisited Link Opener (old.reddit.com or old-style www.reddit.com)
 
-Bulk-opens only the **unvisited** post links on an www.reddit.com listing page
+Bulk-opens only the **unvisited** post links on an old.reddit.com or old-style www.reddit.com listing page
 (front page, a subreddit, a multi, search results, etc). It checks your real
 browser history via the `chrome.history` API, so it works whether or not
-www.reddit's own visited-link styling is enabled.
+reddit's own visited-link styling is enabled.
 
 ## Install (Chrome or Brave)
 
-1. Unzip this folder somewhere permanent (don't delete it after installing —
+1. Unzip this folder somewhere permanent (don't delete it after installing,
    Chrome loads the extension from these files).
 2. Go to `chrome://extensions` (or `brave://extensions` in Brave).
 3. Turn on **Developer mode** (top-right toggle).
@@ -16,7 +16,7 @@ www.reddit's own visited-link styling is enabled.
 
 ## Use
 
-1. Go to any listing page on `www.reddit.com` (e.g. `www.reddit.com/r/technology`).
+1. Go to any listing page on `old.reddit.comn` or old-style `www.reddit.com` (e.g. `old.reddit.com/r/technology`).
 2. Click the extension icon.
 3. Optionally set:
    - **Max tabs** — cap how many tabs open at once (0 = open all unvisited).
@@ -29,7 +29,7 @@ www.reddit's own visited-link styling is enabled.
 
 ## Notes / limitations
 
-- Only works on `www.reddit.com` pages — new-reddit (`www.reddit.com`) isn't
+- Only works on `old.reddit.com` or old-style `www.reddit.com` pages — new-style reddit isn't
   targeted by this build.
 - "Visited" is determined by `chrome.history.getVisits`, i.e. it matches
   Chrome/Brave's own history, not Reddit's account-based read tracking.
@@ -40,7 +40,7 @@ www.reddit's own visited-link styling is enabled.
 
 ## Files
 
-- `manifest.json` — MV3 extension manifest, scoped to `www.reddit.com`.
+- `manifest.json` — MV3 extension manifest, scoped to `old.reddit.com` and `www.reddit.com`.
 - `content.js` — runs on the page, collects post links from `div.thing` items.
 - `background.js` — service worker; checks history and opens tabs.
 - `popup.html` / `popup.js` — the toolbar popup UI and its logic.

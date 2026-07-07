@@ -15,13 +15,13 @@ async function getActiveTab() {
 
 scanBtn.addEventListener('click', async () => {
   scanBtn.disabled = true;
-  setStatus('Scanning page for links…');
+  setStatus('Scanning page for links...');
 
   try {
     const tab = await getActiveTab();
 
-    if (!tab || !tab.url || !tab.url.includes('www.reddit.com')) {
-      setStatus('Open a page on www.reddit.com first, then try again.', 'error');
+    if (!tab || !tab.url || (!tab.url.includes('old.reddit.com') && !tab.url.includes('www.reddit.com'))) {
+      setStatus('Open a page on old.reddit.com old-style www.reddit.com first, then try again.', 'error');
       scanBtn.disabled = false;
       return;
     }
@@ -43,7 +43,7 @@ scanBtn.addEventListener('click', async () => {
       return;
     }
 
-    setStatus(`Found ${links.length} links. Checking history…`);
+    setStatus(`Found ${links.length} links. Checking history...`);
 
     const limit = parseInt(limitInput.value, 10) || 0;
     const delay = parseInt(delayInput.value, 10) || 0;

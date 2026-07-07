@@ -2,9 +2,9 @@
   "manifest_version": 3,
   "name": "Reddit Unvisited Link Opener",
   "version": "1.0.0",
-  "description": "Scans an www.reddit.com listing page and bulk-opens only the links you haven't visited yet.",
+  "description": "Scans an old.reddit.com or old-style www.reddit.com listing page and bulk-opens only the links you haven't visited yet.",
   "permissions": ["history", "tabs", "activeTab", "scripting"],
-  "host_permissions": ["*://www.reddit.com/*"],
+  "host_permissions": ["*://old.reddit.com/*", "*://www.reddit.com/*"],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Open Unvisited Reddit Links"
@@ -14,7 +14,7 @@
   },
   "content_scripts": [
     {
-      "matches": ["*://www.reddit.com/*"],
+      "matches": ["*://old.reddit.com/*", "*://www.reddit.com/*"],
       "js": ["content.js"],
       "run_at": "document_idle"
     }
